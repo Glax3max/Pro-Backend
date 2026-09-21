@@ -1,0 +1,44 @@
+generator client {
+    provider = "prisma-client"
+    output = "../generator/prisma"
+    moduleFormat = "esm"
+}
+
+
+datasource db{
+    provider = "postgresql"
+}
+
+model User {
+    id          Int @id @default(autoIncrement())
+    name        String?
+    email       String @unique
+    password    String 
+    project     Project[]
+    assignedTasks   Task[]
+    createdAt   DateTime @default(now())
+    updatedAt   DateTime @updatedAt
+}
+
+
+model Task {
+    id          Int @id @default(autoIncrement())
+    title       String
+    description String?
+    status      Status @default(TODO)
+    priority    Priority @default(LOW)
+    
+}
+
+
+enum Status {
+    TODO
+    IN_PROGRESS
+    DONE
+}
+
+enum Priority {
+    HIGH
+    MEDIUM
+    LOW
+}
